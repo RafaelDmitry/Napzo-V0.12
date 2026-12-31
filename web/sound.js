@@ -27,9 +27,11 @@ const sound12 = (() => {
     spotify: "",
     returnDefault: true,
   };
+  // This file loads before app.js defines the ticket storage helpers.
+  const settingsKey = "ticket.audio12";
   let cfg = { ...defaults };
   try {
-    const p = JSON.parse(get("audio12", "{}"));
+    const p = JSON.parse(localStorage.getItem(settingsKey) || "{}");
     for (const k in defaults)
       if (typeof p[k] === typeof defaults[k]) cfg[k] = p[k];
     for (const k of ["tone", "pattern"])
@@ -79,7 +81,11 @@ const sound12 = (() => {
     $("soundOpen").classList.toggle("muted", mode === 1);
   }
   function save() {
-    set("audio12", JSON.stringify(cfg));
+    try {
+      localStorage.setItem(settingsKey, JSON.stringify(cfg));
+    } catch {
+      temporary = true;
+    }
     label();
   }
   function database() {
