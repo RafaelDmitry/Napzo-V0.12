@@ -1,12 +1,23 @@
-# Napzo v0.11
+# Napzo v0.12
 
 A travel alarm for passengers. Open the map, allow location access if you want to centre it, then choose a destination. No destination is selected on launch. Search by name, enter latitude and longitude, or tap the map. Try simulation works without GPS.
 
-[Open Napzo](https://rafaeldmitry.github.io/Napzo-V0.11/) · [Account](https://rafaeldmitry.github.io/Napzo-V0.11/app.html#account)
+[Open Napzo](https://rafaeldmitry.github.io/Napzo-V0.12/) · [Account](https://rafaeldmitry.github.io/Napzo-V0.12/app.html#account)
+
+## Alarm sound
+
+[Open the sound controls](https://rafaeldmitry.github.io/Napzo-V0.12/app.html#sound) or tap the sound name next to Alarm mode. Settings also has a shortcut. Use Test audio to preview sound. Test on the main ticket respects the selected Sound, Vibrate or Both mode.
+
+- Choose one of four built-in signals or import playable audio (50 MB and 15 minutes per file). Set clip start and end without modifying the original. The library can shuffle tracks and read supported MP3 title, artist and cover tags. A recording stops after one minute or when the tab is hidden.
+- Files, recordings and links are local to the browser, including across sign-out. Remove them from My audio or Links on shared devices. No audio is sent to Firebase. Clearing site data can remove files and preferences.
+- Connect earbuds in system settings first. Direct output selection and disconnect detection depend on browser permissions and support. Output choice applies to this session. System default can be a speaker. Test with the intended device and media volume before travelling.
+- Use a video you are authorized to play. The [YouTube player](https://developers.google.com/youtube/terms/required-minimum-functionality) requires a visible foreground tab and a network connection. Napzo falls back to Classic on a playback error, blocked autoplay, missing audio, hidden player, or custom output selected for a video. The fallback also needs working browser audio. Keep the tab visible and the screen on.
+- A Spotify link is an optional manual shortcut. [Spotify's developer policy](https://developer.spotify.com/policy) requires written approval for alarm playback. No Spotify credentials, streams or downloads are used.
+- Change volume, looping, fade-in, vibration pattern or the extra snooze shortcut (1–30 minutes). The existing second reminder remains in Settings. Simulations still use short snoozes.
 
 ## Profiles and people
 
-Open [My profile](https://rafaeldmitry.github.io/Napzo-V0.11/profile.html) from the account menu or My trips → Account. Choose a username and visibility. Profiles start private. The Google photo is optional. Changing a username releases it and changes the profile link.
+Open [My profile](https://rafaeldmitry.github.io/Napzo-V0.12/profile.html) from the account menu or My trips → Account. Choose a username and visibility. Profiles start private. The Google photo is optional. Changing a username releases it and changes the profile link.
 
 - Private profiles are hidden. Existing connections are retained.
 - Followers only lists a name and handle for signed-in people. Approved followers can see profile details and totals.
