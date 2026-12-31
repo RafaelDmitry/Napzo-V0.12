@@ -1,4 +1,4 @@
-name: Publish Napzo v0.11
+name: Publish Napzo v0.12
 on:
   push:
     branches: [main]
