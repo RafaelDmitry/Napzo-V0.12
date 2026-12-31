@@ -1,7 +1,7 @@
 "use strict";
 // Set only public HTTPS links. Empty links are labelled "Coming soon".
 const links = {
-  github: "https://github.com/RafaelDmitry/Napzo-V0.11",
+  github: "https://github.com/RafaelDmitry/Napzo-V0.12",
   linkedin: "",
   direct: "",
   googlePlay: "",
@@ -212,7 +212,7 @@ function feedback() {
       return;
     }
     const out = [
-      "Napzo v0.11 · " + f.category.selectedOptions[0].textContent,
+      "Napzo v0.12 · " + f.category.selectedOptions[0].textContent,
       rating + "/5",
       f.message.value.trim(),
       f.anonymous.checked ? tr("Anonymous", "Anonim") : f.email.value,
@@ -288,8 +288,8 @@ function action(key) {
           ) +
           "</p><p>" +
           tr(
-            "Clear site data to remove local settings and saved tickets. Feedback is only copied when you ask.",
-            "Hapus data situs untuk menghapus pengaturan dan tiket yang tersimpan. Masukan hanya disalin saat kamu meminta.",
+            "Audio files, recordings and links stay in this browser, including after sign-out. Playing a linked video contacts YouTube. Clear site data to remove local settings and saved tickets. Feedback is only copied when you ask.",
+            "Audio, rekaman dan tautan tetap di browser ini setelah keluar. Pemutaran video menghubungi YouTube. Hapus data situs untuk menghapus pengaturan dan tiket yang tersimpan. Masukan hanya disalin saat kamu meminta.",
           ) +
           "</p>" +
           backBtn(),

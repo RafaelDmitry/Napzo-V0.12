@@ -1,0 +1,533 @@
+#soundOpen,
+#soundPanel {
+  --gold: #ffd17c;
+}
+.day #soundOpen,
+.day #soundPanel {
+  --gold: #945600;
+}
+.modes > .row {
+  gap: 8px;
+}
+.modes > .row > label {
+  white-space: nowrap;
+}
+#soundOpen {
+  margin-left: auto;
+  gap: 6px;
+  color: var(--lav);
+  padding-inline: 8px;
+  min-width: 0;
+  max-width: 49%;
+  font-size: 15px;
+  background: color-mix(in srgb, var(--selected) 62%, transparent);
+}
+#soundOpen:hover {
+  background: var(--selected);
+}
+#soundOpen.muted {
+  color: var(--quiet);
+}
+#soundLabel,
+#playing12 span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#test {
+  flex-shrink: 0;
+}
+#soundOpen svg,
+#soundPanel svg:not(.listenOwl) {
+  height: 19px;
+  width: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#soundOpen svg:last-child {
+  width: 13px;
+}
+#soundPanel {
+  --inset: 24px;
+  width: min(94vw, 546px);
+  padding: 0;
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow: hidden;
+  text-align: left;
+  letter-spacing: normal;
+}
+#soundPanel[open] {
+  display: flex;
+  flex-direction: column;
+}
+#soundPanel::backdrop {
+  background: #06051dc2;
+}
+#soundPanel :is(button, summary) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+#soundPanel :is(button, input, select, summary, a):focus-visible {
+  outline: 2px solid var(--lav);
+  outline-offset: 1px;
+}
+#soundPanel :disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+#soundPanel :is(label, output) {
+  font: 750 15px/1.4 Nunito;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+#soundPanel small {
+  font: 650 14px/1.42 Nunito;
+  color: var(--quiet);
+}
+#soundPanel [hidden],
+#film12[hidden],
+#playing12 [hidden],
+#playing12[hidden] {
+  display: none !important;
+}
+.sndTop,
+.sndFoot,
+.sndDeck,
+.sndLevelRow,
+.sndOptions,
+.sndActions,
+.sndSwitch,
+#sndTabs,
+.sndFiles > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sndTop,
+.sndFoot {
+  padding: 10px var(--inset);
+  justify-content: space-between;
+  flex: none;
+}
+.sndTop {
+  padding-right: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 68%, transparent);
+}
+.sndTop h2 {
+  margin: 0;
+  font: 560 26px/1.14 Fredoka;
+  white-space: normal;
+  letter-spacing: -0.02em;
+}
+#sndClose {
+  width: 44px;
+}
+#sndClose:hover,
+.sndFiles button:hover,
+.toneRows button:hover {
+  background: var(--hover);
+}
+#sndBody {
+  padding: 14px var(--inset) 4px;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.sndDeck {
+  gap: 12px;
+}
+#sndArt {
+  width: 86px;
+  flex: none;
+}
+#sndArt svg,
+#sndArt img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.14;
+}
+#sndArt img {
+  border-radius: 8px;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.sndDeck > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+#sndPlaying,
+#sndArtist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sndPlaying {
+  font: 530 22px/1.3 Fredoka;
+}
+#sndEQ {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  margin-top: 2px;
+}
+#sndEQ:empty {
+  display: none;
+}
+#sndEQ b {
+  height: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+@keyframes listen12 {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg) translateY(2px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .listening .listenHead {
+    animation: listen12 0.86s ease-in-out infinite;
+    transform-origin: 55px 73px;
+  }
+}
+#sndPreview,
+.sndActions button,
+#sndTabs button[aria-pressed="true"] {
+  color: var(--lav);
+  background: var(--selected);
+}
+#sndPreview,
+.sndActions button {
+  flex: none;
+  padding: 0 14px;
+}
+#sndPreview:hover,
+.sndActions button:hover {
+  color: var(--ink);
+}
+#soundPanel input[type="range"] {
+  accent-color: var(--lav);
+  min-height: 40px;
+  cursor: pointer;
+  flex: 1;
+  margin: 0;
+}
+.sndLevelRow {
+  margin: 8px 0 10px;
+  gap: 15px;
+}
+#sndPct {
+  width: 48px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+#sndHint:not(:empty) {
+  color: var(--gold);
+  font-size: 14px;
+  padding: 4px 0 12px;
+}
+#sndTabs {
+  gap: 3px;
+  background: var(--head);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 3px;
+}
+#sndTabs button {
+  flex: 1;
+  font-size: 15px;
+  color: var(--quiet);
+}
+#sndSource {
+  padding: 10px 0 5px;
+  min-width: 0;
+}
+.toneRows button,
+.sndFiles button[data-track] {
+  width: 100%;
+  border-radius: 7px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 9px;
+  text-align: left;
+}
+.toneRows button span,
+.sndFiles button span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toneRows button:not([aria-pressed="true"]) {
+  padding-right: 38px;
+}
+.toneRows button[aria-pressed="true"],
+.sndFiles button[aria-pressed="true"] {
+  color: var(--lav);
+}
+.toneRows button[aria-pressed="true"] small {
+  color: inherit !important;
+}
+.sndFiles {
+  max-height: 170px;
+  overflow: auto;
+  margin: 10px 0;
+  overscroll-behavior: contain;
+}
+.sndFiles button[data-track][aria-pressed="true"] {
+  background: var(--selected);
+}
+.sndFiles button[data-remove] {
+  min-width: 44px;
+  color: var(--quiet);
+}
+.sndFiles button[data-remove]:hover {
+  color: var(--alert);
+}
+.sndActions {
+  margin: 9px 0;
+  justify-content: space-between;
+}
+.sndActions a {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.sndActions button:is(#sndRecord, #sndAdd) {
+  flex: 1;
+}
+.sndActions #sndRecord {
+  background: var(--hover);
+  color: var(--ink);
+}
+.sndActions :is(input, select) {
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--head);
+  font: 650 16px Nunito;
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+.sndActions #sndSnooze {
+  flex: none;
+  width: 80px;
+}
+.sndCut {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.sndCut label {
+  display: block;
+  min-width: 0;
+}
+.sndCut output {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.sndCut input[type="range"] {
+  display: block;
+  height: 40px;
+  width: 100%;
+}
+.sndSwitch {
+  gap: 9px;
+  cursor: pointer;
+  padding: 6px 0;
+  min-height: 44px;
+}
+.sndSwitch input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  cursor: pointer;
+  accent-color: var(--btn);
+  margin: 0;
+}
+.sndOptions {
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+#sndAdvanced summary {
+  line-height: 44px;
+  color: var(--lav);
+  font-weight: 800;
+  cursor: pointer;
+}
+#sndAdvanced > label {
+  display: flex;
+  margin-top: 8px;
+}
+#sndAdvanced[open] {
+  padding-bottom: 10px;
+}
+#sndAdvanced[open] summary {
+  margin-bottom: 8px;
+}
+.sndFoot {
+  position: relative;
+  border-top: 1px dashed var(--rule);
+  padding-block: 12px;
+}
+.sndFoot:before,
+.sndFoot:after {
+  position: absolute;
+  top: -10px;
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--head);
+}
+.sndFoot:before {
+  left: -11px;
+}
+.sndFoot:after {
+  right: -11px;
+}
+#sndDone {
+  margin: 0;
+  max-width: 135px;
+  width: 35%;
+  height: 44px;
+  font-size: 17px;
+  flex: none;
+}
+#sndNotice:empty:after {
+  content: "Saved on this device";
+}
+html[lang="id"] #sndNotice:empty:after {
+  content: "Tersimpan di perangkat ini";
+}
+#film12 {
+  margin: 10px auto;
+  max-width: 100%;
+  min-width: 0;
+}
+#yt12,
+#yt12 iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  display: block;
+}
+#playing12 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--lav);
+  font-weight: 800;
+  font-size: 14px;
+  margin: 0 auto 10px;
+  max-width: 100%;
+}
+#playing12 a {
+  white-space: nowrap;
+}
+#playing12 svg {
+  width: 16px;
+}
+@media (max-width: 540px) {
+  #soundPanel {
+    --inset: 16px;
+    border-radius: 18px;
+    max-width: calc(100% - 14px);
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+  }
+  .sndTop {
+    padding-block: 5px;
+  }
+  .sndTop h2 {
+    font-size: 23px;
+  }
+  #sndArt {
+    width: 65px;
+  }
+  #sndPlaying {
+    font-size: 19px;
+  }
+  .sndDeck {
+    gap: 8px;
+  }
+  #sndPreview,
+  .sndActions button {
+    font-size: 14px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  #sndBody {
+    padding-top: 10px;
+  }
+  #soundPanel small {
+    font-size: 13px;
+  }
+  #sndTabs button {
+    font-size: 14px;
+  }
+  .sndOptions {
+    gap: 4px 18px;
+  }
+  #soundPanel :is(label, output) {
+    font-size: 14px;
+  }
+  .toneRows button {
+    font-size: 15px;
+  }
+  .sndFoot {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #soundOpen {
+    font-size: 14px;
+    max-width: 42%;
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  #sndArt {
+    width: 51px;
+  }
+  #sndPreview {
+    padding-inline: 8px;
+  }
+  .modes > .row > label {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+  #soundOpen svg:last-child {
+    display: none;
+  }
+  .toneRows button {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  .toneRows button:not([aria-pressed="true"]) {
+    padding-right: 29px;
+  }
+  .sndActions {
+    gap: 7px;
+  }
+  .sndActions button {
+    padding-inline: 6px;
+  }
+}

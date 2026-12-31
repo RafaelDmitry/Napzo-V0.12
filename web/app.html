@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Napzo · Travel Ticket v0.11</title><link rel="preload" as="image" href="assets/zozo-travel.webp"><link rel="icon" href="assets/logo.svg">
+<title>Napzo · Travel Ticket v0.12</title><link rel="preload" as="image" href="assets/zozo-travel.webp"><link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="ticket.css"><link rel="stylesheet" href="route.css">
-<link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="owl.css"><link rel="stylesheet" href="voyage.css"><link rel="stylesheet" href="journey9.css"><link rel="stylesheet" href="travel-owl.css"><link rel="stylesheet" href="notebook.css"></head>
+<link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="owl.css"><link rel="stylesheet" href="voyage.css"><link rel="stylesheet" href="journey9.css"><link rel="stylesheet" href="travel-owl.css"><link rel="stylesheet" href="notebook.css"><link rel="stylesheet" href="sound.css">
+</head>
 <body>
 <header>
 <a class="logo" id="landingLink" href="./" style="text-decoration:none"><img src="assets/logo.svg" alt="">Napzo</a>
@@ -51,7 +52,7 @@
 <div class="row ticks"><button data-r="100">100 m</button><button data-r="5000">5 km</button></div>
 <div id="smartRow" hidden><span data-en="Or this many stops before arrival, whichever comes first" data-id="Atau sebelum tujuan, mana yang tercapai dulu"></span><button id="fewer" aria-label="−">−</button><strong id="count"></strong><button id="more" aria-label="+">+</button></div><div id="planRow" hidden><span id="planInfo"></span><button id="plan"></button></div><div id="voyageRow" hidden></div></section>
 <section class="modes">
-<div class="row"><label data-en="Alarm mode" data-id="Mode alarm"></label><button id="test"><i data-i="play"></i><span data-en="Test" data-id="Tes"></span></button></div>
+<div class="row"><label data-en="Alarm mode" data-id="Mode alarm"></label><button id="soundOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-16v20m4-16v12m4-9v6"/></svg><span id="soundLabel"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><button id="test"><i data-i="play"></i><span data-en="Test" data-id="Tes"></span></button></div>
 <div id="sounds" role="group" aria-label="Alarm mode"></div></section>
 </div>
 <div class="perforation"></div>
@@ -59,12 +60,48 @@
 <div id="tip"><button class="zozo" id="zo" aria-label="Zozo"></button><div><span data-en="Keep this tab open and your screen on." data-id="Biarkan tab ini terbuka dan layar tetap menyala."></span><button id="outfitName" aria-haspopup="dialog"></button></div></div>
 <div id="startBox"><button class="primary" id="start"><i data-i="bell"></i><span data-en="Start alarm" data-id="Aktifkan alarm"></span></button>
 <button class="link" id="demo" data-en="Try simulation" data-id="Coba simulasi"></button></div>
-<div id="snoozes" hidden></div><div id="stopBox"><button class="link" id="revise" data-en="Edit alarm" data-id="Ubah alarm"></button><button id="stop"><i data-i="square"></i><span data-en="Stop alarm" data-id="Matikan alarm"></span></button></div>
+<div id="playing12" hidden><i data-i="volume-2"></i><span></span><a target="_blank" rel="noopener noreferrer" hidden>Spotify ↗</a></div><div id="snoozes" hidden></div><div id="stopBox"><button class="link" id="revise" data-en="Edit alarm" data-id="Ubah alarm"></button><button id="stop"><i data-i="square"></i><span data-en="Stop alarm" data-id="Matikan alarm"></span></button></div>
 </div></aside>
 </main>
+<dialog id="soundPanel" aria-labelledby="sndHeading">
+ <div class="sndTop"><h2 id="sndHeading" data-en="Alarm sound" data-id="Suara alarm"></h2>
+  <button id="sndClose" aria-label="Close"><i data-i="x"></i></button>
+ </div>
+ <div id="sndBody">
+  <div class="sndDeck">
+   <div id="sndArt"></div>
+   <div><strong id="sndPlaying"></strong><small id="sndArtist"></small><div id="sndEQ" aria-hidden="true"></div></div>
+   <button id="sndPreview"></button>
+  </div>
+  <div id="videoSlot"></div>
+  <div class="sndLevelRow"><label for="sndLevel" data-en="Volume" data-id="Volume"></label><input id="sndLevel" type="range" min="5" max="100"><output for="sndLevel" id="sndPct"></output></div>
+  <div id="sndHint"></div>
+  <div id="sndTabs" role="group" aria-label="Audio"></div>
+  <div id="sndSource"></div>
+  <div class="sndOptions">
+    <label class="sndSwitch"><input type="checkbox" id="sndFade"><span data-en="Fade in" data-id="Volume bertahap"></span></label>
+    <label class="sndSwitch"><input type="checkbox" id="sndLoop"><span data-en="Loop alarm" data-id="Ulangi alarm"></span></label>
+  </div>
+  <details id="sndAdvanced">
+    <summary data-en="TWS, vibration &amp; snooze" data-id="TWS, getaran &amp; tunda"></summary>
+    <label for="sndDevice" data-en="Audio output" data-id="Output audio"></label>
+    <div class="sndActions"><select id="sndDevice"></select><button id="sndChoose" data-en="Choose" data-id="Pilih"></button></div>
+    <small id="sndOutputHint"></small>
+    <label class="sndSwitch"><input type="checkbox" id="sndFallback"><span data-en="Return to system output on disconnect" data-id="Kembali ke output sistem jika terputus"></span></label>
+    <label for="sndPattern" data-en="Vibration" data-id="Getaran"></label>
+    <div class="sndActions"><select id="sndPattern">
+     <option value="0" data-en="Double" data-id="Ganda"></option><option value="1" data-en="Rapid" data-id="Cepat"></option>
+     <option value="2" data-en="Long" data-id="Panjang"></option><option value="3" data-en="Short, long, short" data-id="Pendek, panjang, pendek"></option>
+    </select><button id="sndVibrate" data-en="Test" data-id="Tes"></button></div>
+    <div class="sndActions"><label for="sndSnooze" data-en="Snooze shortcut (minutes)" data-id="Pintasan tunda (menit)"></label><input id="sndSnooze" type="number" min="1" max="30" step="1" inputmode="numeric"></div>
+  </details>
+ </div>
+ <div class="sndFoot"><small id="sndNotice" role="status" aria-live="polite"></small><button class="primary" id="sndDone" data-en="Done" data-id="Selesai"></button></div>
+</dialog>
+<div id="film12" hidden><div id="yt12"></div></div>
 <dialog id="dialog"><button id="dismiss" aria-label="Close"><i data-i="x"></i></button><div id="content"></div></dialog>
 <div id="message" role="status" hidden></div>
-<script src="vendor/leaflet/leaflet.js"></script><script src="icons.js"></script><script src="vehicles.js"></script><script src="component.js"></script><script src="tiles.js"></script><script src="travel-owl.js"></script><script src="owl.js"></script><script src="zozo.js"></script><script src="samples.js"></script><script src="jakarta.js"></script><script src="path.js"></script><script src="route.js"></script><script src="services.js"></script><script src="transit.js"></script><script src="clock.js"></script><script src="voyage.js"></script><script src="live.js"></script><script src="journey9.js"></script><script src="notebook.js"></script><script src="app.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script><script src="icons.js"></script><script src="vehicles.js"></script><script src="component.js"></script><script src="tiles.js"></script><script src="travel-owl.js"></script><script src="owl.js"></script><script src="zozo.js"></script><script src="samples.js"></script><script src="jakarta.js"></script><script src="path.js"></script><script src="route.js"></script><script src="services.js"></script><script src="transit.js"></script><script src="clock.js"></script><script src="voyage.js"></script><script src="live.js"></script><script src="journey9.js"></script><script src="notebook.js"></script><script src="sound-kit.js"></script><script src="sound.js"></script><script src="app.js"></script>
 <script>
   // Don't silently interrupt a running alarm when the logo is tapped.
   const landingLink = document.getElementById('landingLink');

@@ -47,7 +47,7 @@ function dashboard9(){
    $('gpsTxt').textContent=tr('Timer','Timer');
    view9(controls,'<button data-resume>'+tr('Ring now','Bunyikan sekarang')+'</button>')
   }else{
-   const choices=sim?[5,10]:[1,3,5];
+   const choices=sim?[5,10]:[...new Set([1,3,5,sound12.snooze()])].sort((a,b)=>a-b);
    view9(controls,'<b>'+tr('Snooze','Tunda')+'</b>'+choices.map(n=>'<button data-wait="'+(n*(sim?1000:60000))+'">'+n+(sim?' s':tr(' min',' mnt'))+'</button>').join('')+(repeat9&&!ringRound?'<small>'+tr('Second reminder on','Pengingat kedua aktif')+'</small>':''))
   }
  }
@@ -122,9 +122,8 @@ function celebrate9(demo){
 function roadmap9(){
  const entries=[
  ['0.11',tr('Profiles, privacy and user search','Profil, privasi dan pencarian pengguna')],
- ['0.12',tr('Local music, TWS sound checks and alarm customization','Musik lokal, tes suara TWS dan personalisasi alarm')],
  ['0.13',tr('Levels 1–99, achievements and rewards','Level 1–99, pencapaian dan hadiah')]
  ];
- modal('<h2>'+tr('Roadmap','Rencana versi')+'</h2><p>'+tr('Experimental plans. The current Lab runs v0.11.','Rencana eksperimen. Lab saat ini memakai v0.11.')+'</p>'+entries.map(([v,label])=>'<div class="row"><b>v'+v+'</b><span>'+label+'</span></div>').join('')+'<button class="link" id="toPrefs">'+tr('Back to settings','Kembali ke pengaturan')+'</button>');
+ modal('<h2>'+tr('Roadmap','Rencana versi')+'</h2><p>'+tr('Experimental plans. The current Lab runs v0.12.','Rencana eksperimen. Lab saat ini memakai v0.12.')+'</p>'+entries.map(([v,label])=>'<div class="row"><b>v'+v+'</b><span>'+label+'</span></div>').join('')+'<button class="link" id="toPrefs">'+tr('Back to settings','Kembali ke pengaturan')+'</button>');
  $('toPrefs').onclick=settings
 }
