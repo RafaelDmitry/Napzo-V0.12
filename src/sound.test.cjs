@@ -79,7 +79,8 @@ function harness(options = {}, mode = 2) {
     state: "ring",
     ramp9: true,
     localStorage: {
-      getItem: (key) => key === "ticket.audio12" ? JSON.stringify(options) : null,
+      getItem: (key) =>
+        key === "ticket.audio12" ? JSON.stringify(options) : null,
     },
     $: $,
     tr: (x) => x,
@@ -111,6 +112,31 @@ function harness(options = {}, mode = 2) {
 }
 // Saved settings must load before the dashboard defines get() and set().
 assert.equal(harness({ snooze: 19 }).c.audio.snooze(), 19);
+const track = { size: 10000000, type: "audio/mpeg" };
+assert.equal(kit.checkAudio(track, 300), "");
+assert.equal(kit.checkAudio({ ...track, size: 10000001 }), "size");
+assert.equal(kit.checkAudio(track, 300.1), "duration");
+assert.equal(kit.checkAudio({ ...track, type: "video/mp4" }), "format");
+const song = {
+  duration: 300,
+  start: 0,
+  end: kit.limits.initial,
+  shortClip: true,
+};
+assert.deepEqual(kit.moveCut(song, "start", 117), { start: 117, end: 147 });
+assert.deepEqual(kit.moveCut(song, "end", 280), { start: 117, end: 177 });
+assert.deepEqual(kit.moveCut(song, "start", 280), { start: 280, end: 300 });
+assert.deepEqual(kit.clip({ start: 0, end: 820 }, 830), { start: 0, end: 820 });
+for (const [tone, count] of [2, 3, 2, 3, 9, 9, 6, 8].entries()) {
+  const selected = harness({ tone });
+  selected.c.audio.tick();
+  assert.equal(selected.signals.length, count);
+  selected.c.audio.stop();
+  assert(selected.signals.every((n) => n.stopped));
+}
+const invalid = harness({ tone: 8 });
+invalid.c.audio.tick();
+assert.equal(invalid.signals.length, 2);
 const normal = harness();
 normal.c.audio.tick();
 normal.c.audio.tick();
