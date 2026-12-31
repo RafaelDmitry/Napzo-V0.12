@@ -78,7 +78,9 @@ function harness(options = {}, mode = 2) {
     mode,
     state: "ring",
     ramp9: true,
-    get: () => JSON.stringify(options),
+    localStorage: {
+      getItem: (key) => key === "ticket.audio12" ? JSON.stringify(options) : null,
+    },
     $: $,
     tr: (x) => x,
     tell: (x) => warnings.push(x),
@@ -107,6 +109,8 @@ function harness(options = {}, mode = 2) {
   vm.runInContext(code + ";this.audio=sound12", c);
   return { c, signals, vibration, timers, warnings };
 }
+// Saved settings must load before the dashboard defines get() and set().
+assert.equal(harness({ snooze: 19 }).c.audio.snooze(), 19);
 const normal = harness();
 normal.c.audio.tick();
 normal.c.audio.tick();
