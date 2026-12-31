@@ -14,14 +14,16 @@
       // Keep links shared before the Railway landing page was added.
       function openSharedView() {
         if (/^#(?:app|zozo-(?:travel|sleep|wake|alarm))$/.test(location.hash)) {
-          location.replace("app.html" + location.search + (location.hash === "#app" ? "" : location.hash));
+          const params = new URLSearchParams(location.search);
+          params.set("v", "12.2");
+          location.replace("app.html?" + params + (location.hash === "#app" ? "" : location.hash));
         }
       }
       openSharedView();
       addEventListener("hashchange", openSharedView);
     </script>
     <link rel="stylesheet" href="railway.css" />
-    <script src="railway.js" defer></script>
+    <script src="railway.js?v=12.2" defer></script>
   </head>
   <body>
     <header>
@@ -48,9 +50,9 @@
     <nav id="profileMenu" hidden>
       <a href="profile.html" data-idn="Profil saya">My profile</a>
       <a href="profile.html#find" data-idn="Cari pengguna">Find people</a>
-      <a href="app.html#saved" data-idn="Perjalanan">My trips</a>
-      <a href="app.html#sound" data-idn="Suara alarm">Alarm sound</a>
-      <a href="app.html#settings" data-idn="Pengaturan">Settings</a>
+      <a href="app.html?v=12.2#saved" data-idn="Perjalanan">My trips</a>
+      <a href="app.html?v=12.2#sound" data-idn="Suara alarm">Alarm sound</a>
+      <a href="app.html?v=12.2#settings" data-idn="Pengaturan">Settings</a>
       <button id="profileLogout" data-idn="Keluar">Sign out</button>
     </nav>
     <section id="landing">
@@ -62,7 +64,7 @@
         <h1>Napzo</h1>
         <p class="slogan">Rest easy. Arrive awake.</p>
         <div class="actions">
-          <a class="card primary" href="app.html" id="openApp">
+          <a class="card primary" href="app.html?v=12.2" id="openApp">
             <i data-i="globe"></i>
             <span data-idn="Buka di Browser">Open in Browser</span>
             <i data-i="arrow"></i>
