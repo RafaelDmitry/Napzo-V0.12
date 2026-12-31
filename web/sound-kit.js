@@ -43,13 +43,45 @@ const SoundKit = (() => {
       url: "https://www.youtube.com/watch?v=" + id,
     };
   }
+  const limits = Object.freeze({
+    bytes: 10000000,
+    seconds: 300,
+    initial: 30,
+    clip: 60,
+  });
+  function checkAudio(blob, duration) {
+    if (blob.size > limits.bytes) return "size";
+    if (!blob.size || blob.type?.startsWith("video/")) return "format";
+    if (duration !== undefined) {
+      if (!Number.isFinite(duration) || duration <= 0) return "format";
+      if (duration > limits.seconds) return "duration";
+    }
+    return "";
+  }
   function clip(row, duration) {
     const min = Math.min(duration, 1),
       start = clamp(Number(row.start) || 0, 0, duration - min);
     return {
       start,
-      end: clamp(Number(row.end) || duration, start + min, duration),
+      end: clamp(
+        Number(row.end) || duration,
+        start + min,
+        row.shortClip ? Math.min(duration, start + limits.clip) : duration,
+      ),
     };
+  }
+  function moveCut(row, edge, value) {
+    const { duration } = row,
+      gap = Math.min(1, duration);
+    const { start, end } = clip(row, duration);
+    const span = row.shortClip ? limits.clip : duration;
+    if (edge === "start") {
+      row.start = clamp(value, 0, duration - gap);
+      row.end = Math.min(duration, row.start + (end - start));
+    } else {
+      row.end = clamp(value, start + gap, Math.min(duration, start + span));
+    }
+    return clip(row, duration);
   }
   function pick(rows, key, random = Math.random) {
     if (!rows.length) return null;
@@ -120,6 +152,17 @@ const SoundKit = (() => {
     [650, 180, 480],
     [130, 130, 500, 130, 130],
   ];
-  return { link, clock, clamp, clip, pick, metadata, patterns };
+  return {
+    link,
+    clock,
+    clamp,
+    clip,
+    pick,
+    metadata,
+    patterns,
+    limits,
+    checkAudio,
+    moveCut,
+  };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = SoundKit;

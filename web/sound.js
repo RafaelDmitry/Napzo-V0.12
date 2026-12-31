@@ -13,8 +13,84 @@ const sound12 = (() => {
           "'": "&#39;",
         })[c],
     );
-  const tones = ["Classic", "Radar", "Dawn", "Beacon"];
-  const names = () => tr(tones, ["Klasik", "Radar", "Fajar", "Suar"]);
+  // Each partial has its own pitch, time offset, decay, waveform, sweep, peak and attack.
+  // Keep the first four positions stable for existing preferences.
+  const tones = [
+    [
+      "Classic",
+      "Klasik",
+      "Two clean pulses",
+      "Dua ketukan jernih",
+      [[840, [0, 0.4], 0.32, "sine", 1]],
+    ],
+    [
+      "Radar",
+      "Radar",
+      "Short triple pulse",
+      "Tiga ketukan pendek",
+      [[1020, [0, 0.19, 0.38], 0.15, "triangle", 0.66]],
+    ],
+    [
+      "Dawn",
+      "Fajar",
+      "Soft rising tone",
+      "Nada naik lembut",
+      [[525, [0, 0.59], 0.54, "sine", 1.08]],
+    ],
+    [
+      "Beacon",
+      "Suar",
+      "Longer sweep",
+      "Nada panjang bertahap",
+      [[670, [0, 0.32, 0.86], 0.28, "sine", 1.55]],
+    ],
+    [
+      "Dewdrop",
+      "Embun",
+      "Soft water drops",
+      "Tetes air lembut",
+      [
+        [497, [0, 0.38, 0.93], 0.28, "sine", 1.52, 0.176, 0.018],
+        [1010, [0, 0.38, 0.93], 0.103, "sine", 1.28, 0.039, 0.012],
+        [739, [0.031, 0.411, 0.961], 0.38, "sine", 1.01, 0.055, 0.052],
+      ],
+    ],
+    [
+      "Bamboo",
+      "Bambu",
+      "Hollow wood taps",
+      "Ketukan kayu",
+      [
+        [453, [0, 0.23, 0.83], 0.37, "sine", 0.984, 0.193, 0.008],
+        [1216, [0, 0.23, 0.83], 0.145, "sine", 0.979, 0.074, 0.005],
+        [2042, [0, 0.23, 0.83], 0.055, "sine", 0.9, 0.021, 0.003],
+      ],
+    ],
+    [
+      "Mist",
+      "Kabut",
+      "Warm, slow swell",
+      "Dengung hangat",
+      [
+        [373, [0, 0.74], 0.82, "sine", 1.048, 0.112, 0.162],
+        [376, [0, 0.74], 0.79, "sine", 1.045, 0.068, 0.147],
+        [746, [0.05, 0.79], 0.68, "sine", 1.048, 0.047, 0.188],
+      ],
+    ],
+    [
+      "Glass Bell",
+      "Lonceng",
+      "Bright, clear ring",
+      "Denting bening",
+      [
+        [793, [0, 0.54], 1.05, "sine", 1, 0.14, 0.011],
+        [797, [0, 0.54], 0.84, "sine", 1, 0.056, 0.012],
+        [2091, [0, 0.54], 0.33, "sine", 0.998, 0.035, 0.005],
+        [3178, [0, 0.54], 0.147, "sine", 1, 0.014, 0.004],
+      ],
+    ],
+  ];
+  const names = () => tones.map((tone) => tr(tone[0], tone[1]));
   const defaults = {
     source: "tone",
     tone: 0,
@@ -35,7 +111,12 @@ const sound12 = (() => {
     for (const k in defaults)
       if (typeof p[k] === typeof defaults[k]) cfg[k] = p[k];
     for (const k of ["tone", "pattern"])
-      if (!Number.isInteger(cfg[k]) || cfg[k] < 0 || cfg[k] > 3) cfg[k] = 0;
+      if (
+        !Number.isInteger(cfg[k]) ||
+        cfg[k] < 0 ||
+        cfg[k] >= (k === "tone" ? tones.length : patterns.length)
+      )
+        cfg[k] = 0;
     if (!["tone", "local", "youtube"].includes(cfg.source)) cfg.source = "tone";
     cfg.level = clamp(cfg.level, 5, 100);
     cfg.snooze = clamp(Math.round(cfg.snooze), 1, 30);
@@ -143,12 +224,6 @@ const sound12 = (() => {
     }
   }
   async function addFile(blob, meta) {
-    if (
-      !blob.size ||
-      blob.size > 50 * 1024 * 1024 ||
-      blob.type.startsWith("video/")
-    )
-      throw Error("size");
     const src = URL.createObjectURL(blob);
     const duration = await new Promise((ok, no) => {
       const a = new Audio(),
@@ -175,14 +250,16 @@ const sound12 = (() => {
       };
       a.src = src;
     });
-    if (duration > 900) throw Error("duration");
+    const issue = SoundKit.checkAudio(blob, duration);
+    if (issue) throw Error(issue);
     const row = {
       key: crypto.randomUUID(),
       at: Date.now(),
       blob,
       duration,
       start: 0,
-      end: duration,
+      shortClip: true,
+      end: Math.min(duration, SoundKit.limits.initial),
       ...meta,
     };
     rows.unshift(row);
@@ -193,12 +270,15 @@ const sound12 = (() => {
     if (importing || !files.length) return;
     importing = true;
     stopSound();
-    let first,
-      fail = 0;
+    let first;
+    const errors = new Set();
+    let fail = 0;
     const was = recSeq;
     for (const blob of files) {
       try {
         notify(tr("Reading audio…", "Membaca audio…"));
+        const issue = SoundKit.checkAudio(blob);
+        if (issue) throw Error(issue);
         const meta = voice
           ? {
               title:
@@ -209,7 +289,14 @@ const sound12 = (() => {
           : await metadata(blob);
         const row = await addFile(blob, meta);
         first ??= row;
-      } catch {
+      } catch (error) {
+        errors.add(
+          error.message === "size"
+            ? tr("File exceeds 10 MB.", "Ukuran melebihi 10 MB.")
+            : error.message === "duration"
+              ? tr("Audio exceeds 5 minutes.", "Durasi melebihi 5 menit.")
+              : tr("Unsupported audio format.", "Format audio tidak didukung."),
+        );
         fail++;
       }
     }
@@ -224,11 +311,9 @@ const sound12 = (() => {
     notify(
       fail
         ? tr(
-            "Skipped " +
-              fail +
-              " file(s). Use playable audio up to 50 MB and 15 min each.",
-            fail + " berkas dilewati. Maksimal 50 MB dan 15 menit per audio.",
-          )
+            "Skipped " + fail + (fail === 1 ? " file. " : " files. "),
+            fail + " berkas dilewati. ",
+          ) + [...errors].join(" ")
         : temporary
           ? tr("Only saved for this tab.", "Hanya disimpan di tab ini.")
           : tr("Saved on this device.", "Tersimpan di perangkat ini."),
@@ -331,33 +416,36 @@ const sound12 = (() => {
   function pulse(entry) {
     if (!ctx || !entry.gain) return;
     const index = entry.backup ? 0 : cfg.tone;
-    // Short non-musical signals. Each pulse releases its nodes after the envelope.
-    const [pitch, times, duration, type, sweep] = [
-      [840, [0, 0.4], 0.32, "sine", 1],
-      [1020, [0, 0.19, 0.38], 0.15, "triangle", 0.66],
-      [525, [0, 0.59], 0.54, "sine", 1.08],
-      [670, [0, 0.32, 0.86], 0.28, "sine", 1.55],
-    ][index];
-    for (const delay of times) {
-      const t = ctx.currentTime + delay,
-        o = ctx.createOscillator(),
-        g = ctx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(pitch, t);
-      o.frequency.exponentialRampToValueAtTime(pitch * sweep, t + duration);
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(0.22, t + 0.023);
-      g.gain.exponentialRampToValueAtTime(0.001, t + duration);
-      o.connect(g).connect(entry.gain);
-      entry.nodes.add(o);
-      o.onended = () => {
-        entry.nodes.delete(o);
-        o.disconnect();
-        g.disconnect();
-      };
-      o.start(t);
-      o.stop(t + duration);
-    }
+    const origin = ctx.currentTime;
+    for (const [
+      pitch,
+      times,
+      duration,
+      type,
+      sweep,
+      peak = 0.22,
+      attack = 0.023,
+    ] of tones[index][4])
+      for (const delay of times) {
+        const t = origin + delay,
+          o = ctx.createOscillator(),
+          g = ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(pitch, t);
+        o.frequency.exponentialRampToValueAtTime(pitch * sweep, t + duration);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(peak, t + attack);
+        g.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        o.connect(g).connect(entry.gain);
+        entry.nodes.add(o);
+        o.onended = () => {
+          entry.nodes.delete(o);
+          o.disconnect();
+          g.disconnect();
+        };
+        o.start(t);
+        o.stop(t + duration);
+      }
   }
   function clearVideo(entry) {
     clearTimeout(entry.guard);
@@ -587,7 +675,7 @@ const sound12 = (() => {
       if (test)
         entry.end = setTimeout(() => {
           if (play === entry) finishTest();
-        }, 3600);
+        }, 3350);
     }
     if (test && opened()) {
       previewUI(true);
@@ -837,20 +925,7 @@ const sound12 = (() => {
       .join("");
   }
   function tonePage() {
-    const captions = tr(
-      [
-        "Two clean pulses",
-        "Short triple pulse",
-        "Soft rising tone",
-        "Longer sweep",
-      ],
-      [
-        "Dua ketukan jernih",
-        "Tiga ketukan pendek",
-        "Nada naik lembut",
-        "Nada panjang bertahap",
-      ],
-    );
+    const captions = tones.map((tone) => tr(tone[2], tone[3]));
     return (
       '<div class="toneRows">' +
       names()
@@ -890,8 +965,8 @@ const sound12 = (() => {
     html +=
       "</div><small>" +
       tr(
-        "Files and recordings stay in this browser. Up to 50 MB and 15 min per file. Record up to 60 s.",
-        "Audio tersimpan di browser ini. Maksimum 50 MB dan 15 menit per berkas. Rekam hingga 60 detik.",
+        "Up to 10 MB and 5 min per file. Record up to 60 s. Audio stays in this browser.",
+        "Maksimal 10 MB dan 5 menit per file. Rekam hingga 60 detik. Audio disimpan di browser ini.",
       ) +
       "</small>";
     if (!loaded)
@@ -932,6 +1007,14 @@ const sound12 = (() => {
     if (row && cfg.source === "local") {
       const { start, end } = clip(row, row.duration);
       html +=
+        (row.shortClip
+          ? "<small>" +
+            tr(
+              "Choose up to 60 s. Move Start to shift the clip.",
+              "Pilih hingga 60 detik. Geser Mulai untuk memindahkan cuplikan.",
+            ) +
+            "</small>"
+          : "") +
         '<div class="sndCut">' +
         [
           ["start", tr("Start", "Mulai"), start],
@@ -947,8 +1030,14 @@ const sound12 = (() => {
               clock(n) +
               '</output><input type="range" aria-label="' +
               s +
-              '" min="0" max="' +
-              row.duration +
+              '" min="' +
+              (k === "start" ? 0 : Math.min(start + 1, row.duration)) +
+              '" max="' +
+              (k === "start"
+                ? Math.max(0, row.duration - 1)
+                : row.shortClip
+                  ? Math.min(row.duration, start + SoundKit.limits.clip)
+                  : row.duration) +
               '" step="0.1" value="' +
               n +
               '" data-cut="' +
@@ -1096,8 +1185,8 @@ const sound12 = (() => {
       tr("Sound sources", "Sumber suara"),
     );
     $("sndOutputHint").textContent = tr(
-      "Connect TWS in Bluetooth settings first. System default may switch to speakers if they disconnect.",
-      "Sambungkan TWS lewat pengaturan Bluetooth. Output bawaan bisa berpindah ke speaker saat TWS terputus.",
+      "Connect your headphones or speaker in Bluetooth settings first. If disconnected, audio may switch to the built-in speaker.",
+      "Sambungkan headphone atau speaker lewat Bluetooth. Jika terputus, suara bisa beralih ke speaker bawaan.",
     );
   }
   function select(source, values = {}) {
@@ -1197,14 +1286,20 @@ const sound12 = (() => {
       const r = active();
       if (!r) return;
       stopSound();
-      const gap = Math.min(1, r.duration);
-      if (el.dataset.cut === "start")
-        r.start = Math.min(+el.value, r.end - gap);
-      else r.end = Math.max(+el.value, r.start + gap);
-      const n = r[el.dataset.cut];
-      el.value = n;
-      $(el.dataset.cut + "12").textContent = clock(n);
-      el.setAttribute("aria-valuetext", clock(n));
+      const times = SoundKit.moveCut(r, el.dataset.cut, +el.value);
+      for (const control of $("sndSource").querySelectorAll("[data-cut]")) {
+        const edge = control.dataset.cut;
+        const n = times[edge];
+        if (edge === "end") {
+          control.min = Math.min(r.duration, times.start + 1);
+          control.max = r.shortClip
+            ? Math.min(r.duration, times.start + SoundKit.limits.clip)
+            : r.duration;
+        }
+        control.value = n;
+        $(edge + "12").textContent = clock(n);
+        control.setAttribute("aria-valuetext", clock(n));
+      }
     }
   }
   function change(e) {
