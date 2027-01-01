@@ -12,7 +12,7 @@ function travelOwl(mode){
  const stage=(s)=>`<svg class="tripOwl ${mode}" viewBox="0 0 256 250" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${s}</svg>`;
  const shine=d=>line(d,white,4);
  const scarf=path('M76 153Q123 171 179 151L172 177Q128 192 83 175Z',coral)+path('M141 170Q166 167 180 192L153 189L145 202Q133 187 141 170Z',coral,4);
- const footshadow=oval(129,233,92,6,'#362445',0);
+ const footshadow=oval(129,239,81,6,'#362445',0);
  const ground=group('contact',footshadow);
  const coat=(color)=>path('M75 139Q48 173 64 212Q111 236 189 212Q203 170 178 137Z',color)+paint('M65 180Q81 208 116 217Q89 216 67 209Z','#39184842')+line('M128 172V215',ink,3)+oval(138,190,3,3,gold)+oval(138,203,3,3,gold);
  const eye=(x)=>at('translate('+x+' 111)',group('eyelid',
@@ -109,33 +109,44 @@ function travelOwl(mode){
    group('waveFront',wake));
  }
 
- const boot=path('M80 187H113V220Q84 232 55 222Q50 203 80 201Z',coral)+
-   path('M55 217Q74 221 113 213V225Q82 235 56 226Z',cream,3.7)+line('M82 204l7 4M91 201l6 4',cream,3);
- const pack=path('M69 126C36 106 12 123 15 155L13 195Q26 214 74 201L81 153Z',gold)+
-   path('M14 164L39 167L38 193L13 191Z',coral,4)+line('M27 138Q33 127 49 134',cream,4);
- const map=path('M87 153L131 161L178 148L217 159L209 214L176 204L132 217L86 204Z',cream,4.4)+
-   paint('M90 160L128 167L129 198L105 186L89 191ZM181 154L212 163L208 190L192 182Z',mint)+
-   line('M131 161L132 217M178 148L176 204','#b89171',3)+
-   line('M101 190l7 -6m8 2 8 6m8 1 7-2m6-5 7-8',teal,4)+
-   group('mapPin',path('M155 173Q132 149 155 145Q179 148 155 173Z',coral,3)+oval(155,154,4,4,cream));
- const hood=group('walkHood',
-   path('M24 109C21 54 65 12 127 12C191 12 235 54 234 110Q246 165 174 179L83 178Q12 163 24 109Z',teal)+
-   paint('M27 110C24 47 84 14 130 15C72 25 48 53 39 112Z',mint)+
-   paint('M27 121Q56 153 130 155Q200 154 232 116Q237 161 161 174H96Q31 165 27 121Z','#115165')+
-   path('M36 110C34 65 78 26 128 26C182 26 224 64 221 115Q218 168 128 170Q34 167 36 110Z','#5fd3bc',3.8)+
-   line('M139 16Q148 19 151 27',ink,3));
- const pullover=path('M81 145Q52 162 59 196L67 200V205Q124 217 189 205L190 198Q206 169 174 144Z',teal)+
-   line('M68 197Q118 209 186 197','#115165',4)+
-   path('M60 143Q95 161 132 157Q181 154 199 139Q188 170 129 179Q79 171 60 143Z','#39b4a1',4)+
-   line('M82 199L87 191H104','#115165',3);
- const cord=(x,y)=>oval(x,167,4,4,ink)+
-   line('M'+x+' 167l-4 '+(y-167),ink,7)+line('M'+x+' 167l-4 '+(y-167),cream,3.6)+
-   oval(x-4,y,3.6,4.2,gold,2);
- const sleeve=path('M60 156Q32 171 49 199L68 195Q61 180 73 175Z',teal,4)+
-   path('M42 189L65 182L69 194L47 202Z',mint,3.5)+
-   at('translate(12 42) scale(.76 .84)',grip);
- return stage(ground+group('stepA',boot)+mirror(group('stepB',boot))+
-   tilt(group('hikePack',pack)+pullover+at('translate(12 0) scale(.93)',hood+head())+
-   sleeve+cord(96,190)+cord(114,195)+
-   at('translate(55 49) scale(.76)',group('mapFold',map+at('translate(13 9)',mirror(grip))))));
+ // Walk keeps the hood down so the face and the pin on the chest stay visible.
+ const packGreen='#00b3a8', deepGreen='#008886', plum='#723080';
+ const backFoot=path('M94 173L117 177L108 207L86 201Z',gold,4)+
+   path('M89 196Q97 201 110 201C114 209 129 208 126 224Q124 235 103 232Q79 229 76 216Q75 207 89 196Z',white,4.4)+
+   line('M78 212Q97 230 125 222M104 211Q110 208 115 210',ink,3);
+ const frontFoot=path('M139 176L159 169L178 196L157 212Z',gold,4)+
+   path('M156 201Q185 172 198 193L204 202L166 229Q148 218 156 201Z',white,4.5)+
+   path('M165 227C161 214 194 185 203 200C211 211 174 235 165 227Z',purple,4)+
+   line('M171 195L175 200',ink,3);
+ const pack=path('M89 99Q46 93 39 134C28 172 49 184 83 181L106 132Z',packGreen)+
+   path('M38 134Q31 131 47 107L86 109L70 142Z',deepGreen,4)+
+   line('M57 141Q50 162 57 177',ink,3.5)+
+   path('M43 84Q84 76 95 91L81 113L47 118Z',deepGreen,4)+
+   oval(46,101,17,17,packGreen,4)+line('M54 96C47 85 33 96 40 105Q46 111 50 104L48 101',ink,3.6);
+ const cord=x=>oval(x,128,4.1,3.2,ink)+path('M'+(x-3)+' 128l-1 14q3 4 8 0l-1 -14Z',cream,2.8);
+ const hoodie=path('M84 108Q116 111 137 118Q150 107 169 110Q190 138 171 181Q156 194 109 194Q83 194 73 179Q60 137 84 108Z',purple)+
+   path('M73 174Q115 187 174 174Q172 194 111 194Q80 193 73 174Z',plum,3.8)+
+   path('M98 179L111 156Q137 161 160 155L167 174Q137 184 98 179Z','#a64abb',3.6)+
+   path('M77 114C58 108 71 94 102 103Q123 107 137 118Q151 104 181 101L176 117Q154 112 137 128Q102 103 77 114Z',lilac,4)+
+   cord(119)+cord(155)+
+   paint('M137 156C134 151 127 147 127 141A10 10 0 1 1 147 141Q147 147 137 156Z',gold)+oval(137,141,4,4,purple);
+ const strap=path('M80 110Q117 111 112 141Q109 168 77 177L71 163Q113 137 80 123Z',packGreen,4.3)+
+   path('M169 132L176 175Q190 175 186 150L184 125Z',deepGreen,4);
+ const wing=path('M50 139C54 111 81 103 89 122C108 124 114 145 92 155C71 166 46 159 50 139Z',purple)+
+   line('M73 126Q81 120 90 122',ink,3.8);
+ const waypoint=(x,y)=>oval(x,y,6.8,6.8,purple)+oval(x,y,3.2,3.2,white);
+ const map=path('M149 141L164 87L186 95L207 86L226 95L207 140L188 138L171 151Z',cream,4.4)+
+   paint('M166 90L178 94L161 144L152 140ZM188 97L205 90L188 135L173 146Z','#ffdfb5')+
+   line('M170 127L182 124L190 113L201 110',purple,4.2)+
+   waypoint(169,127)+
+   group('mapPin',waypoint(203,109))+
+   path('M191 141C183 118 210 111 219 128Q229 147 208 157Q187 167 178 149Z',purple,4.5)+
+   line('M190 139L193 143',ink,3.6);
+ const wink=group('glance',at('translate(-2 -7)',eye(98)+at('translate(162 112)',happy)));
+ const bill=path('M114 125Q127 115 142 125Q137 148 127 148Q119 146 114 125Z','#ff8474',4)+
+   path('M114 125Q126 114 142 125L139 133Q127 129 116 133Z',gold,3.6);
+ const walkHead=at('translate(32 -8) scale(.79 .78)',group('travelHead',face+wink+at('translate(16 7) scale(.875 .855)',bill)));
+ const accents=group('strideMarks',path('M47 53Q39 52 43 45Q45 41 60 51L59 54ZM63 41L52 33Q48 27 55 25Q59 24 68 38ZM73 32L68 19Q67 13 75 14Q81 14 79 31Z',gold,1.8,'#e79016'));
+ return stage(ground+at('translate(0 5)',group('stepA',backFoot)+group('stepB',frontFoot))+
+   tilt(group('hikePack',pack)+walkHead+hoodie+strap+wing+at('translate(5 3)',group('mapFold',map))+accents));
 }
