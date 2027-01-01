@@ -235,7 +235,7 @@ function feedback() {
 }
 function action(key) {
   if (key === "login") {
-    if(!landingSession)return location.assign('app.html?v=12.3#account');
+    if(!landingSession)return location.assign('app.html?v=12.6#account');
     const menu=$('profileMenu'),button=document.querySelector('.sign');
     menu.hidden=!menu.hidden;
     button.setAttribute('aria-expanded',String(!menu.hidden));
@@ -365,7 +365,7 @@ function hideProfileMenu(){
   document.querySelector('.sign').setAttribute('aria-expanded','false')
 }
 $('profileLogout').onclick=async()=>{
-  try{await landingSession?.logout()}catch{location.assign('app.html?v=12.3#account')}
+  try{await landingSession?.logout()}catch{location.assign('app.html?v=12.6#account')}
 };
 document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu,.sign'))hideProfileMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('profileMenu').hidden){hideProfileMenu();document.querySelector('.sign').focus()}});

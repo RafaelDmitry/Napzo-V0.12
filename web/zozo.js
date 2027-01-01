@@ -46,7 +46,7 @@ function zozoTravel(){
   setPose($('nap'),poseFor(ride,state),desc);
 }
 function showOutfits(startPose){
-  const demo=['alarm','sleep','travel','wake'].includes(startPose);
+  const demo=['alarm','sleep','travel','wake','walk'].includes(startPose);
   if(state)return;
   let picked=ride;
   modal('<section class="collection"><h2>'+tr('Travel with Zozo','Jalan bareng Zozo')+'</h2>'+
@@ -106,7 +106,7 @@ function showOutfits(startPose){
     $('dialog').close();
     $('choices').children[picked].click();
   };
-  show(ride);
+  show(startPose==='walk'?outfits.indexOf('walk'):ride);
   if(startPose==='sleep')phase(1);
   if(startPose==='wake')phase(2);
   if(startPose==='alarm')previewAlarm(false);

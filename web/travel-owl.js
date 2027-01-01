@@ -132,21 +132,25 @@ function travelOwl(mode){
    paint('M137 156C134 151 127 147 127 141A10 10 0 1 1 147 141Q147 147 137 156Z',gold)+oval(137,141,4,4,purple);
  const strap=path('M80 110Q117 111 112 141Q109 168 77 177L71 163Q113 137 80 123Z',packGreen,4.3)+
    path('M169 132L176 175Q190 175 186 150L184 125Z',deepGreen,4);
- const wing=path('M50 139C54 111 81 103 89 122C108 124 114 145 92 155C71 166 46 159 50 139Z',purple)+
-   line('M73 126Q81 120 90 122',ink,3.8);
- const waypoint=(x,y)=>oval(x,y,6.8,6.8,purple)+oval(x,y,3.2,3.2,white);
- const map=path('M149 141L164 87L186 95L207 86L226 95L207 140L188 138L171 151Z',cream,4.4)+
-   paint('M166 90L178 94L161 144L152 140ZM188 97L205 90L188 135L173 146Z','#ffdfb5')+
-   line('M170 127L182 124L190 113L201 110',purple,4.2)+
-   waypoint(169,127)+
-   group('mapPin',waypoint(203,109))+
-   path('M191 141C183 118 210 111 219 128Q229 147 208 157Q187 167 178 149Z',purple,4.5)+
-   line('M190 139L193 143',ink,3.6);
- const wink=group('glance',at('translate(-2 -7)',eye(98)+at('translate(162 112)',happy)));
- const bill=path('M114 125Q127 115 142 125Q137 148 127 148Q119 146 114 125Z','#ff8474',4)+
-   path('M114 125Q126 114 142 125L139 133Q127 129 116 133Z',gold,3.6);
- const walkHead=at('translate(32 -8) scale(.79 .78)',group('travelHead',face+wink+at('translate(16 7) scale(.875 .855)',bill)));
+ // Both wings move with the map, including when Zozo looks up.
+ const route='M110 147L128 150L149 132L169 136';
+ const dot=(r,c)=>oval(0,0,r,r,c);
+ const marker=group('mapWalker',group('mapDot',dot(7.4,ink)+dot(5.8,'#ff6348')+dot(2.45,white)));
+ const ripple='<circle cx="169" cy="136" r="16" fill="none" stroke="#ee5948" stroke-width="2.6"/>';
+ const map=path('M79 168L81 113L120 120L161 109L200 117L196 170L158 164L118 177Z',cream,4.4)+
+   paint('M83 116L103 120L100 170L82 166ZM122 122L159 112L156 162L120 174Z','#ffdfb5')+
+   line(route,'#d7a9d5',4.2)+group('mapTrail',line(route,purple,4.2))+
+   at('translate(110 147)',dot(5.2,purple)+dot(2.4,white))+group('mapRipple',ripple)+marker;
+ const wings=path('M186 153C177 127 209 125 215 142Q222 161 205 174Q184 182 173 166Z',purple,4.5)+
+   line('M185 151L188 155',ink,3.6)+path('M54 143C59 129 85 120 91 138C106 141 101 162 87 168C66 177 45 163 54 143Z',purple)+
+   line('M81 143Q86 137 92 138',ink,3.8);
+ const reading=at('translate(0 -7)',group('readEyes',group('rightPupil',eye(96))+
+   group('leftPupil',eye(160))))+at('translate(160 105)',group('walkWink',happy));
+ const bill=group('walkBill',at('translate(16 7) scale(.875 .855)',
+   path('M114 125Q127 115 142 125Q137 148 127 148Q119 146 114 125Z','#ff8474',4)+
+   path('M114 125Q126 114 142 125L139 133Q127 129 116 133Z',gold,3.6)));
+ const walkHead=group('walkHead',at('translate(32 -8) scale(.79 .78)',face+reading+bill));
  const accents=group('strideMarks',path('M47 53Q39 52 43 45Q45 41 60 51L59 54ZM63 41L52 33Q48 27 55 25Q59 24 68 38ZM73 32L68 19Q67 13 75 14Q81 14 79 31Z',gold,1.8,'#e79016'));
  return stage(ground+at('translate(0 5)',group('stepA',backFoot)+group('stepB',frontFoot))+
-   tilt(group('hikePack',pack)+walkHead+hoodie+strap+wing+at('translate(5 3)',group('mapFold',map))+accents));
+   tilt(group('hikePack',pack)+walkHead+hoodie+strap+group('mapFold',map+wings)+accents));
 }

@@ -292,6 +292,7 @@ layer.on('tileerror',()=>tell(tr('Some map details are unavailable. Check your c
 install9();initRoutes();strings();frame();initNotebook();sound12.init();
 document.fonts.ready.then(()=>{if(!state)frame()});
 if(location.hash==='#zozo-alarm')showOutfits('alarm');
+else if(location.hash==='#zozo-walk')showOutfits('walk');
 else if(location.hash==='#zozo-travel')showOutfits('travel');
 else if(location.hash==='#zozo-sleep')showOutfits('sleep');
 else if(location.hash==='#zozo-wake')showOutfits('wake');

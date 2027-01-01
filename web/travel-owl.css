@@ -86,20 +86,49 @@
 @keyframes tide{17%,63%{transform:translate(-6px,5px)}42%,85%{transform:translate(5px,-4px)}}
 @keyframes seaSpray{0%,35%{opacity:0;transform:translateY(13px) scale(.4)}41%{opacity:1}50%{opacity:1;transform:translateY(-13px)}57%,100%{opacity:0;transform:translateY(-6px) scale(.8)}}
 
-.tripOwl.walk{--beat:3s}
+/* Walk: two steps to the destination, eye contact, then a wink.
+   Without motion, the resting illustration is the last frame. */
+.tripOwl.walk{--beat:4s}
 .tripOwl.walk .stepA{animation-name:stepLeft;transform-origin:103px 179px}
 .tripOwl.walk .stepB{animation-name:stepRight;transform-origin:151px 174px}
 .tripOwl.walk .lean{animation-name:hike}
 .tripOwl.walk .hikePack{animation-name:bagSwing;transform-origin:71px 137px}
-.tripOwl.walk .mapFold{animation-name:readMap;transform-origin:186px 150px}
-.tripOwl.walk .mapPin{animation-name:locatePin;transform-origin:203px 109px}
-.tripOwl.walk .glance{animation-name:checkMap}
+.tripOwl.walk .mapFold{animation-name:readMap;transform:translateY(4.4px)}
+.tripOwl.walk .mapTrail{animation-name:traceRoute;stroke-dasharray:66.3;animation-timing-function:cubic-bezier(.333,0,.667,1)}
+.tripOwl.walk .mapWalker{animation-name:walkRoute;transform:translate(169px,136px)}
+.tripOwl.walk .mapDot{animation-name:arriveDot}
+.tripOwl.walk .mapRipple{opacity:0;animation-name:arrivalRipple;transform-origin:169px 136px}
 .tripOwl.walk .strideMarks{animation-name:stridePop;transform-origin:70px 50px}
-@keyframes stepLeft{0%,25%,50%{transform:none}12%,37%{transform:translateY(-9px) rotate(-22deg)}}
-@keyframes stepRight{0%,25%,50%{transform:none}12%,37%{transform:translateY(3px) rotate(28deg)}}
-@keyframes hike{12%,37%{transform:translate(2px,-5px) rotate(2deg)}25%,50%{transform:none}68%{transform:rotate(3deg) translateY(2px)}}
-@keyframes bagSwing{16%,40%{transform:rotate(8deg)}27%,53%{transform:rotate(-2deg)}}
-@keyframes readMap{0%,45%{transform:translateY(5px) scaleX(.8) rotate(5deg)}60%,82%{transform:translateY(-4px) rotate(-5deg)}100%{transform:none}}
-@keyframes locatePin{0%,56%{transform:scale(.25)}68%{transform:scale(1.24)}79%,100%{transform:none}}
-@keyframes checkMap{50%,79%{transform:translate(4px,5px)}}
-@keyframes stridePop{0%,78%{transform:scale(0)}87%{transform:scale(1.13)}100%{transform:none}}
+@keyframes stepLeft{0%,18.75%,37.5%{transform:none}9%,27.75%{transform:translateY(-9px) rotate(-22deg)}}
+@keyframes stepRight{0%,18.75%,37.5%{transform:none}9%,27.75%{transform:translateY(3px) rotate(28deg)}}
+@keyframes hike{9%,27.75%{transform:translate(2px,-5px) rotate(2deg)}18.75%,37.5%,45.5%,56%{transform:none}49.5%{transform:rotate(1.25deg)}}
+@keyframes bagSwing{12%,30%{transform:rotate(8deg)}20.25%,39.75%{transform:rotate(-2deg)}45%{transform:none}}
+@keyframes readMap{0%,18.75%,37.5%,40.25%{transform:none}9%,27.75%{transform:translateY(.85px)}50.75%,51.5%{transform:translateY(6px)}60.5%,100%{transform:translateY(4.4px)}}
+@keyframes traceRoute{0%,7.25%{stroke-dashoffset:66.3}37.75%,100%{stroke-dashoffset:0}}
+/* The bends and timing match the folded map's route and stroke progress. */
+@keyframes walkRoute{
+ 0%,7.25%{transform:translate(110px,147px);animation-timing-function:cubic-bezier(.333,0,.667,.432)}
+ 17.78%{transform:translate(128px,150px);animation-timing-function:cubic-bezier(.333,.313,.667,.683)}
+ 26.5%{transform:translate(149px,132px);animation-timing-function:cubic-bezier(.333,.57,.667,1)}
+ 37.75%,100%{transform:translate(169px,136px)}
+}
+@keyframes arriveDot{0%,2%{transform:scale(0)}5.75%{transform:scale(1.15)}8.5%,35.5%,44.75%,65.75%,75.75%{transform:none}39.5%{transform:scale(1.22)}70.25%{transform:scale(1.16)}}
+@keyframes arrivalRipple{0%,37%,67.5%,100%{opacity:0;transform:scale(.44)}37.25%,67.75%{opacity:.94;transform:scale(.44)}54.25%,84.75%{opacity:0;transform:scale(1)}}
+@keyframes stridePop{0%,53%{transform:scale(0)}58%{transform:scale(1.14)}63.25%,100%{transform:none}}
+.tripOwl.walk .walkHead{animation-name:headUp;transform-origin:131px 111px}
+.tripOwl.walk .eyelid{animation-name:none}
+.tripOwl.walk .readEyes{animation-name:followDot;animation-timing-function:cubic-bezier(.333,0,.667,1)}
+.tripOwl.walk .rightPupil{animation-name:eyeRight}
+.tripOwl.walk .leftPupil{animation-name:eyeLeft;opacity:0;transform-origin:160px 111px}
+.tripOwl.walk .walkWink{animation-name:openWink}
+.tripOwl.walk .walkBill{animation-name:liftBeak}
+.tripOwl.walk .walkBill path{animation:openBeak var(--beat) ease-in-out both}
+.tripOwl.walk .walkBill path:first-child{animation-name:lowerBeak}
+@keyframes headUp{0%,7.5%{transform:translateY(3.4px) rotate(.95deg)}37.75%,39.5%{transform:translateY(3.4px) rotate(2.65deg)}49.5%{transform:translateY(-1.8px) rotate(-2deg)}56%{transform:none}}
+@keyframes followDot{0%,7.5%{transform:translate(-3.6px,10.2px)}37.75%,38.75%{transform:translate(3.6px,10.2px)}45.25%{transform:none}}
+@keyframes eyeRight{0%,38.75%{transform:translateX(-2.7px)}45.25%{transform:none}}
+@keyframes eyeLeft{0%,38.75%{opacity:1;transform:translateX(2.7px)}45.25%,50.38%{opacity:1;transform:none}52.7%{opacity:1;transform:scaleY(.12)}52.8%,100%{opacity:0;transform:scaleY(.08)}}
+@keyframes openWink{0%,52.69%{opacity:0;transform:scaleY(.15)}52.7%{opacity:1;transform:scaleY(.15)}54%,100%{opacity:1;transform:none}}
+@keyframes liftBeak{0%,38.75%{transform:translateY(6px)}45.25%{transform:none}}
+@keyframes lowerBeak{0%,50.88%{d:path("M114 125Q127 115 142 125Q137 136 127 137Q119 136 114 125Z");fill:#f79b23}56.63%,100%{d:path("M114 125Q127 115 142 125Q137 148 127 148Q119 146 114 125Z");fill:#ff8474}}
+@keyframes openBeak{0%,50.88%{d:path("M114 125Q126 114 142 125L129 138Q127 140 125 138Z")}56.63%,100%{d:path("M114 125Q126 114 142 125L139 133Q127 129 116 133Z")}}

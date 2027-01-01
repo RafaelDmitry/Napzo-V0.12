@@ -1,0 +1,49 @@
+header .showGuide {
+  color:var(--lav,var(--accent));
+  background:var(--selected);
+  box-shadow:0 0 0 2px currentColor;
+}
+#zozoIntro {
+  --paper:var(--surface,var(--panel));
+  --line:var(--accent);
+  position:absolute;
+  z-index:4;
+  width:min(286px,calc(100vw - 20px));
+  display:flex;
+  align-items:flex-start;
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  border-radius:18px;
+  box-shadow:0 8px 22px #1008292b;
+  text-align:left;
+}
+#zozoIntro::before {
+  content:"";
+  position:absolute;
+  left:var(--arrow);
+  top:0;
+  width:13px;
+  height:13px;
+  background:var(--paper);
+  border:inherit;
+  border-bottom:none;
+  border-right:none;
+  transform:translate(-50%,-56%) rotate(45deg);
+}
+#zozoIntro button {position:relative;min-height:44px;display:flex;align-items:center;border-radius:16px}
+#zozoIntro .introOpen {flex:1;justify-content:flex-start;gap:9px;text-align:left;padding:8px 0 8px 9px}
+#zozoIntro .introOwl {display:block;width:72px;height:70px;flex:none}
+#zozoIntro strong {display:block;color:var(--fg,var(--ink));font:600 19px/1.25 Fredoka,sans-serif}
+#zozoIntro .introLink {display:block;color:var(--lav,var(--accent));font:800 14px/1.45 Nunito,sans-serif;margin-top:3px}
+#zozoIntro .introOpen:hover .introLink {text-decoration:underline;text-underline-offset:3px}
+#zozoIntro .introClose {width:42px;padding:0;justify-content:center;color:var(--muted,var(--quiet))}
+#zozoIntro .introClose svg {width:20px;height:20px}
+#landing.introInFront .sleep {scale:var(--intro-scale);transform-origin:50% 100%;animation:none}
+#landing.introCompact .sleep {visibility:hidden}
+@media(max-width:360px){
+  #zozoIntro .introOwl {width:58px;height:58px}
+  #zozoIntro .introLink {font-size:13px}
+}
+@media(max-width:760px){
+  header:has(#zozoIntro) ~ #message {top:calc(var(--nav) + 108px)}
+}
