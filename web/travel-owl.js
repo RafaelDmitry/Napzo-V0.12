@@ -1,7 +1,7 @@
 // All joints use the same 256-unit stage, including the small ticket preview.
 function travelOwl(mode){
- const ink='#331c41', purple='#9355cb', lilac='#bb80ea', cream='#fff4dd', white='#fffdf4',
-       gold='#ffbf44', coral='#f36250', red='#c83748', navy='#354575', sky='#9bdef0', mint='#68d7ba', teal='#177c80';
+ const ink='#351635', purple='#943eac', lilac='#b469cd', cream='#fff6df', white='#fffdf4',
+       gold='#ffb629', coral='#f36250', red='#c83748', navy='#354575', sky='#9bdef0', mint='#68d7ba', teal='#177c80';
  const path=(d,fill='none',width=4.8,line=ink)=>`<path d="${d}" fill="${fill}" stroke="${width?line:'none'}" stroke-width="${width}"/>`;
  const paint=(d,c)=>path(d,c,0);
  const line=(d,c=ink,w=3.3)=>path(d,'none',w,c);
@@ -19,10 +19,10 @@ function travelOwl(mode){
     oval(0,0,12.1,16.1,ink)+oval(-3,-6,4.8,5,white)+oval(4,6,2.3,2.6,cream)));
  const happy=path('M-12 3Q-1 -13 12 2','none',6);
  const mask=paint('M54 114C54 83 89 64 118 87L128 97Q154 65 180 81C207 94 210 132 181 148Q149 169 96 156Q56 146 54 114Z',cream);
- const face=path('M43 100Q44 76 61 61L55 38Q76 37 92 47C116 39 146 40 165 47Q181 37 202 39L196 63Q217 86 213 117L221 122L210 126L214 134Q193 166 130 166Q69 167 43 135L47 128L35 123L44 117Z',purple)+
-    paint('M49 104Q59 56 117 53Q64 70 61 112Z',lilac)+mask+
-    oval(74,131,12,6,'#ffafa6')+oval(182,131,12,6,'#ffafa6')+
-    line('M68 133l3-5m5 5 3-5m97 5 3-5m5 5 3-5','#e87576',2.3);
+ const face=path('M43 100C46 60 88 35 128 35C178 35 218 68 213 117L221 122L210 126L214 134Q193 166 130 166Q69 167 43 135L47 128L35 123L44 117Z',purple)+
+    paint('M50 104C56 70 80 51 116 45C86 57 66 80 61 110Z',lilac)+mask+
+    oval(74,131,12,6,'#ffb2a5')+oval(182,131,12,6,'#ffb2a5')+
+    line('M68 133l3-5m5 5 3-5m97 5 3-5m5 5 3-5','#de7875',2.3);
  const smile=path('M115 125Q128 115 141 125Q130 149 115 125Z',gold,3.5)+paint('M123 131L134 129Q128 140 123 131Z','#ed7750');
  const eyes=group('glance',eye(98)+group('openEye',eye(158))+group('smileEye',at('translate(158 111)',happy)));
  const emblem=oval(128,42,13,13,gold,3.8)+paint('M118 38Q128 31 138 38L136 44L128 51L120 44Z',ink)+oval(128,40,4,4,cream);

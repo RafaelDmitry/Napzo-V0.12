@@ -154,6 +154,8 @@
 .bed.ringing .curled,.bed.ringing .quilt,.bed.ringing .sleepHug{opacity:0;animation:tuckAway .28s steps(1,end) both}
 .bed.ringing .sit{transform-origin:100px 145px;animation:sitUp .72s cubic-bezier(.22,.72,.36,1) both}
 .bed.ringing .lap{transform-origin:100px 153px;animation:foldBack .72s ease-out both}
+.ringing .alarmLower{transform-origin:100px 99px;animation:billGasp .46s .26s ease-out both}
+@keyframes billGasp{0%{transform:scaleY(.38)}36%{transform:scaleY(1.08)}64%{transform:scaleY(.91)}100%{transform:none}}
 .bed.ringing .startledWing{transform-origin:48px 130px;animation:fling .74s both}
 .bed.ringing .shiver{transform-origin:100px 144px;animation:shudder .34s .38s steps(1,end) 5}
 .bed.ringing .shockInk{animation:penShake .28s steps(1,end) infinite}

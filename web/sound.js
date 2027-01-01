@@ -814,17 +814,17 @@ const sound12 = (() => {
   }
   // Hand-drawn listening pose, shown only in the sound controls.
   const owlArt = `<svg class="listenOwl" aria-hidden="true" viewBox="0 0 110 94">
- <path d="M24 86Q29 66 42 65h26q12 3 18 21" fill="#ba91ff" stroke="#382150" stroke-width="3"/>
- <path d="M50 72l6 9 7-9M55 83v6" stroke="#fff5df" stroke-width="3" fill="none"/>
- <g class="listenHead" stroke="#342044" stroke-width="3.1" stroke-linejoin="round">
- <path d="M24 34 20 11l18 8Q55 10 72 19L90 11l-4 23q12 42-31 42T24 34Z" fill="#a563e5"/>
- <path d="M55 71C2 62 31 10 55 35 81 10 107 62 55 71" fill="#fff5df" stroke="none"/>
+ <path d="M24 86Q29 66 42 65h26q12 3 18 21" fill="#c28bdf" stroke="#351635" stroke-width="3"/>
+ <path d="M50 72l6 9 7-9M55 83v6" stroke="#fff6df" stroke-width="3" fill="none"/>
+ <g class="listenHead" stroke="#351635" stroke-width="3.1" stroke-linejoin="round">
+ <path d="M24 34C31 5 79 5 86 34q12 42-31 42T24 34Z" fill="#943eac"/>
+ <path d="M55 71C2 62 31 10 55 35 81 10 107 62 55 71" fill="#fff6df" stroke="none"/>
  <path d="M19 45C16-9 94-9 91 45" stroke-width="9" fill="none"/>
  <path d="M19 42C17-6 93-6 91 42" stroke="#ffcb62" stroke-width="3.8" fill="none"/>
  <g fill="#ffbf43"><rect x="9" y="35" width="17" height="27" rx="8"/><rect x="84" y="35" width="17" height="27" rx="8"/></g>
  <path d="M23 34v29m64-29v29" stroke-width="7" stroke-linecap="round"/>
  <path d="M35 45q5 7 12 0m16 0q7 7 12 0" fill="none" stroke-linecap="round"/>
- <path d="M49 52Q55 47 61 52L55 60Z" fill="#ffb328" stroke-width="1.5"/>
+ <path d="M49 52Q55 47 61 52L55 60Z" fill="#ffb629" stroke-width="1.5"/>
  <path d="M33 54h5m34 0h5" stroke-linecap="round" stroke="#ffad9e"/>
  </g></svg>`;
   const icons12 = {

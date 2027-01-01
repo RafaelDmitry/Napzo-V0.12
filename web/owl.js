@@ -2,7 +2,7 @@
 function owl(pose){
  if(outfits.includes(pose))return travelOwl(pose);
  const pj=['sleeping','waking','ringing'].includes(pose),asleep=pose==='sleeping',waking=pose==='waking',ringing=pose==='ringing';
- const purple='#9653d3',violet='#7236ac',light='#c59afa',cream='#fff4dc',gold='#ffbd43',blue='#65c8df',ink='#30183f',lilac='#b986f7';
+ const purple='#943eac',violet='#703089',light='#c990e2',cream='#fff6df',gold='#ffb629',blue='#65c8df',ink='#351635',lilac='#bd81db';
  const g=(cl,s)=>'<g class="'+cl+'">'+s+'</g>';
  const p=(d,c='none',extra='')=>'<path d="'+d+'" fill="'+c+'" '+extra+'/>';
  const e=(x,y,rx,ry,c,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" '+extra+'/>';
@@ -15,7 +15,7 @@ function owl(pose){
  return e(x-5*side+side*14,100,9,4,'#ffb49d','stroke="none"')+g('eye',shut?p('M'+(x-9)+' 88q9 10 18 0'):waking?p('M115 91q9 -5 18 0'):['train','cheer'].includes(pose)&&side>0?p('M116 90q8 -12 17 0'):e(x,87,8.8,11.4,ink,'stroke="none"')+e(x-2,82.7,3.5,3.7,'white','stroke="none"')+e(x+3.5,90,1.6,1.6,'white','stroke="none"'))
  }).join('');
  const beak=waking?e(100,105,6,8,'#e88158'):p(asleep||ringing?'M93 97Q100 91 107 97L100 104Z':'M92 97Q100 91 108 97Q101 116 92 97Z',gold,'stroke-width="2.7"');
- const head=p('M30 81Q31 55 52 42L49 28Q64 28 78 34Q100 27 122 34Q136 28 151 28L148 43Q171 57 170 85C170 115 139 131 100 131C58 131 27 114 30 81Z',purple)+p('M38 67Q53 39 89 40','none','stroke="#c68af1" stroke-width="5"')+face+eyes+beak;
+ const head=p('M30 81C31 51 63 26 100 26C140 26 170 52 170 85C170 115 139 131 100 131C58 131 27 114 30 81Z',purple)+p('M39 65Q56 37 89 34','none','stroke="#b469cd" stroke-width="5"')+face+eyes+beak;
  const badge=e(100,38,10,10,gold)+p('M95 38l4 4 6-8');
  const cap=p('M44 49C18 21 74 12 100 10C127 12 178 22 156 48L142 52H57Z',pose==='boat'?cream:pose==='plane'?'#435791':violet)+p('M49 46Q100 35 151 46L152 55Q100 46 48 55Z',gold)+p('M48 55Q100 45 152 55C137 70 63 70 48 55Z',ink)+badge;
  const helmet=p('M30 96Q13 70 35 40C62 1 131 1 160 38Q180 65 170 99L151 114L145 95Q173 57 101 57Q27 57 55 96L48 114Z',gold)+p('M79 14Q69 34 74 54L88 53Q85 32 94 12Z',cream,'stroke="none"')+g('visor',p('M36 58Q100 44 164 58L158 96Q98 111 42 96Z','#68caf4','fill-opacity=".36"')+p('M54 70l12-6m0 14 21-13','none','stroke="#fff" stroke-width="5"'));
@@ -38,13 +38,13 @@ function owl(pose){
   // The same pillow, mattress and clock anchor both sides of the wake-up.
   const flat='stroke="none"';
   const bed=g('cushion',
-    r(4,140,207,36,14,'#9776df')+p('M17 165H193','none','stroke="#cebcf9"')+
+    r(4,140,207,36,14,'#aa76ca')+p('M17 165H193','none','stroke="#cebcf9"')+
     p('M10 99C9 55 -2 36 10 28Q16 23 34 29C83 18 138 21 171 28Q208 17 201 44C195 80 212 123 197 147H16Q5 143 10 99Z','#abe0f5')+
     p('M14 35Q56 41 93 33Q149 29 193 37Q188 68 194 100Q156 75 120 89Q56 65 16 100Z','#dbf5fc',flat)+
     p('M23 48l11 8m-14 21 10 2M179 47l-9 9m14 13-8 3','none','stroke="#79b8da" stroke-width="3"'));
   const sheets=g('quilt',
-    p('M9 131Q20 112 68 118C115 110 177 117 200 131L209 155Q170 166 100 163Q48 164 4 155Z','#8858ce')+
-    p('M18 136Q41 143 83 139Q54 151 12 145ZM112 140Q148 133 187 138L194 154Q172 142 112 140Z','#683da8',flat)+
+    p('M9 131Q20 112 68 118C115 110 177 117 200 131L209 155Q170 166 100 163Q48 164 4 155Z','#9351b6')+
+    p('M18 136Q41 143 83 139Q54 151 12 145ZM112 140Q148 133 187 138L194 154Q172 142 112 140Z','#71358f',flat)+
     star(45,149,.76)+star(101,145,.51)+star(151,150,.76)+
     p('M6 133Q-1 118 21 116Q54 110 87 119Q106 122 124 117Q153 111 189 117Q206 121 201 135C162 125 118 139 88 134Q46 127 6 133Z',cream,'stroke-width="3.8"')+
     g('rubWing',p('M27 129C24 112 40 106 52 113Q67 119 60 130Q53 138 45 134Q32 138 27 129Z',purple,'stroke-width="3.6"')+
@@ -68,7 +68,7 @@ function owl(pose){
     p('M35 88C34 62 68 52 89 75C106 55 139 65 140 90Q141 125 88 126Q34 122 35 88Z',cream,flat);
   const closed=p('M52 88Q62 93 73 87M102 88Q112 94 123 88','none','stroke-width="5.6"')+
     p('M52 88l-3-2m74 2 3-2','none','stroke-width="3"');
-  const rosy=[49,124].map(x=>e(x,100,10,5,'#ffaeac',flat)+p('M'+(x-5)+' 102l2-4m4 4 2-4','none','stroke="#e17c89" stroke-width="2"')).join('');
+  const rosy=[49,124].map(x=>e(x,100,10,5,'#ffb2a5',flat)+p('M'+(x-5)+' 102l2-4m4 4 2-4','none','stroke="#de7875" stroke-width="2"')).join('');
   // One hinge for both calls to the same beak. The tongue stays inside the lower bill.
   const bill=g('bill',g('lowerBill',
     p('M73 94Q86 88 101 94C101 104 93 113 87 113C81 113 73 104 73 94Z','#ff971e','stroke-width="3.2"')+
@@ -113,7 +113,7 @@ function owl(pose){
   const letters=asleep?g('sleepLetters',[[139,12,.69],[158,3,.85],[182,-9,1.1]].map(([x,y,k])=>
     '<g transform="translate('+x+' '+y+') scale('+k+')">'+g('sleepZ',
       p('M0 0H14L0 17H14','none','stroke-width="9"')+
-      p('M0 0H14L0 17H14','none','stroke="#fff4dc" stroke-width="4.5"'))+'</g>').join('')):'';
+      p('M0 0H14L0 17H14','none','stroke="#fff6df" stroke-width="4.5"'))+'</g>').join('')):'';
   let surprise='';
   if(ringing){
    // A seated pose, anchored at the hips and always behind the folded duvet.
@@ -124,10 +124,18 @@ function owl(pose){
    const shockEyes=[68,132].map((x,i)=>'<g transform="translate('+x+' '+(i?80:83)+') rotate('+(i?9:-12)+')" stroke="#211624">'+
     e(0,0,14,14.6,'#fffef9','stroke-width="3.2"')+
     p('M-12 10C-21 3-15-18 1-16S20 2 11 12S-10 18-15 5M-9-7C1-19 14-8 11 3S-8 16-11 4Q-12-4-7-9','none','stroke-width="1.8"')+'</g>').join('');
-   const cheeks=[53,147].map(x=>e(x,102,12,5,'#ffb5b7','stroke="none"')+
-    p('M'+(x-6)+' 105l3-6m3 6 3-6m3 6 3-6','none','stroke="#e27884" stroke-width="1.7"')).join('');
-   const mouth=p('M80 120C78 115 81 107 86 104Q92 102 96 100Q101 96 107 100C118 100 124 111 122 120Q121 124 116 123Q98 121 85 123Q81 124 80 120Z','#f7a0a7','stroke="#643047" stroke-width="2.8"')+
-    p('M85 116Q90 108 98 111Q108 107 117 116','none','stroke="#ffcbbe" stroke-width="2.5"');
+   const cheeks=[53,147].map(x=>e(x,102,12,5,'#ffb2a5','stroke="none"')+
+    p('M'+(x-6)+' 105l3-6m3 6 3-6m3 6 3-6','none','stroke="#de7875" stroke-width="1.7"')).join('');
+   const mouth='<g class="alarmBill" stroke="#351635" stroke-width="3.25">'+
+    '<g class="alarmLower">'+
+    '<path d="M83 99Q100 91 117 99C117 111 110 125 100 125C90 125 83 111 83 99Z" fill="#ff971e"/>'+
+    '<path d="M86 100Q100 97 114 100C113 110 107 120 100 120C93 120 87 110 86 100Z" fill="#63203c" stroke="none"/>'+
+    '<path d="M90 112Q94 107 100 110Q106 107 110 112Q106 120 100 120Q94 120 90 112Z" fill="#ff8375" stroke="none"/>'+
+    '</g>'+
+    '<path d="M82 98C82 93 91 87 100 87C109 87 118 93 118 98Q118 100 115 101Q108 102 102 106Q100 108 98 106Q92 102 85 101Q82 100 82 98Z" fill="#ffb629"/>'+
+    '<path d="M86 98Q100 94 114 98Q106 100 100 105Q94 100 86 98Z" fill="#ff941e" stroke="none"/>'+
+    '<path d="M91 94Q94 92 98 92" fill="none" stroke="#fff2ae" stroke-width="2.35"/>'+
+    '</g>';
    const mask=p('M37 84C37 53 77 44 100 66C122 43 164 54 163 84C164 115 135 129 100 129C66 129 36 114 37 84Z',cream,'stroke="none"');
    const plumage=p('M29 82Q31 32 99 32Q169 30 171 82Q173 129 100 132Q27 130 29 82Z',purple);
    // Short tapered pen strokes hug the cap, cheeks, wings and pajama seams.
@@ -139,7 +147,7 @@ function owl(pose){
    const ticks=points=>g('shockInk',hatch(points))+g('shockInk echo',hatch(points.filter((_,i)=>i%2===0).map(([x,y,l])=>[x+3,y-4,l*.84,-1,1.9])));
    const faceNow=g('shockFace',plumage+mask+hat+cheeks+shockEyes+mouth+ticks(edges));
    surprise=g('sit',g('shiver',pajama+wings+faceNow+ticks([...seams,...seams.map(([x,y,l])=>[200-x,y,l])])));
-   surprise+=g('lap',p('M25 151Q29 135 47 136C80 132 118 140 148 134Q185 128 198 155Q111 166 27 157Z','#8954d3')+
+   surprise+=g('lap',p('M25 151Q29 135 47 136C80 132 118 140 148 134Q185 128 198 155Q111 166 27 157Z','#914cb5')+
     p('M28 145Q34 130 50 130Q87 135 142 130Q174 124 183 141Q158 137 139 142Q87 149 47 141Q37 140 28 145Z',cream,'stroke-width="3"')+star(66,152,.72)+star(134,151,.72));
   }
   return '<svg class="owl bed '+pose+'" viewBox="-6 -16 250 206" aria-hidden="true" stroke="'+ink+'" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">'+
